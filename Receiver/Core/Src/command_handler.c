@@ -31,10 +31,8 @@ void begin_command_handling(UART_HandleTypeDef* huart){
 void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size){
 	if (huart -> Instance == TTC_UART_PERIPHERAL){
 		if (HAL_UARTEx_GetRxEventType(huart) == HAL_UART_RXEVENT_IDLE){
-			// Unsure whether this calculation for rx_buffer_head is correct!
-			rx_buffer_head = Size % RX_BUFFER_NUMBER_OF_ELEMENTS;
+			rx_buffer_head = Size % RX_BUFFER_NUMBER_OF_ELEMENTS;	// Test whether needed at all.
 			osThreadFlagsSet(command_handle_task, RX_EVENT_FLAG);
-			HAL_UARTEx_ReceiveToIdle_DMA(huart, ring_buffer_Rx, RX_BUFFER_NUMBER_OF_ELEMENTS);
 		}
 	}
 }
