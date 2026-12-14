@@ -410,11 +410,11 @@ void StartDefaultTask(void *argument)
 void StartCommandHandling(void *argument)
 {
   /* USER CODE BEGIN StartCommandHandling */
-	begin_command_handling(&huart7);
+	begin_command_handle_TEST(&huart7, &huart2);
   /* Infinite loop */
   for(;;)
   {
-	  command_handle();
+	  command_handle_TEST();
   }
   /* USER CODE END StartCommandHandling */
 }
